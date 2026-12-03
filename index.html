@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debasish Adhikary, M.E. | Manufacturing quality, thermal-process modeling, energy-aware design</title>
+<meta name="description" content="Debasish Adhikary is a mechanical engineer working on manufacturing quality monitoring, thermal-process modeling and energy-aware design for manufacturing. Free, open tools for manufacturers.">
+<meta property="og:title" content="Debasish Adhikary, M.E.">
+<meta property="og:description" content="Mechanical engineer. Free, open tools for finding defect risk earlier and measuring scrap, rework and energy per acceptable part.">
+<meta property="og:image" content="profile.jpg">
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --ink: #1b2430; --muted: #5a6675; --line: #e2ddd3;
+    --accent: #1f4e8c; --accent-soft: #e8eff8; --tag: #f1ede4; --shadow: 0 1px 2px rgba(20,30,45,.06), 0 6px 20px rgba(20,30,45,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11161d; --surface: #18202a; --ink: #e8edf3; --muted: #9aa7b7; --line: #2a3441;
+            --accent: #8ab4ee; --accent-soft: #1c2a3d; --tag: #222c38; --shadow: none; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+  nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 54px; }
+  nav .name { font-weight: 650; letter-spacing: .01em; color: var(--ink); text-decoration: none; }
+  nav ul { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  nav ul a { color: var(--muted); text-decoration: none; }
+  nav ul a:hover { color: var(--accent); }
+  header.hero { padding: 64px 0 44px; }
+  .hero .wrap { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center; }
+  .hero img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); }
+  .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: clamp(34px, 5.2vw, 50px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.01em; }
+  .lede { font-size: 20px; line-height: 1.5; margin: 0 0 22px; max-width: 34em; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: var(--accent); color: var(--bg); }
+  .btn:hover { filter: brightness(1.08); }
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 28px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 26px; max-width: 46em; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
+  .card h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  a.card { display: block; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+  a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .num { display: inline-block; font: 600 12px/1 ui-monospace, Consolas, monospace; color: var(--accent); background: var(--accent-soft); padding: 5px 7px; border-radius: 5px; margin-bottom: 10px; }
+  .kind { float: right; font-size: 12px; color: var(--muted); background: var(--tag); padding: 3px 8px; border-radius: 99px; }
+  .note { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 24px 0 0; font-size: 15.5px; }
+  .timeline { display: grid; gap: 22px; }
+  .job { display: grid; grid-template-columns: 190px 1fr; gap: 18px; }
+  .when { color: var(--muted); font-size: 15px; padding-top: 2px; }
+  .job h3 { margin: 0; font-size: 18px; }
+  .job .org { color: var(--muted); margin: 0 0 6px; }
+  .job ul, .plain { margin: 0; padding-left: 19px; font-size: 15.5px; }
+  .edu { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .edu li { display: grid; grid-template-columns: 190px 1fr; gap: 18px; }
+  .edu b { font-weight: 600; }
+  .pubs { margin: 0; padding-left: 22px; display: grid; gap: 12px; font-size: 15.5px; }
+  .pubs i { font-style: italic; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 14.5px; }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    nav ul { display: none; }
+    header.hero { padding: 40px 0 32px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 22px; }
+    .hero img { width: 132px; height: 132px; }
+    .lede { font-size: 18px; }
+    .grid3, .grid2 { grid-template-columns: 1fr; }
+    .job, .edu li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="#top">Debasish Adhikary</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#publications">Publications</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <img src="profile.jpg" alt="Portrait of Debasish Adhikary" width="200" height="200">
+    <div>
+      <p class="eyebrow">Mechanical Engineer · Texas, USA</p>
+      <h1>Debasish Adhikary, M.E.</h1>
+      <p class="lede">I work on finding manufacturing defects earlier and on measuring quality the way a plant pays for failure: in scrap, rework, downtime and energy per acceptable part.</p>
+      <div class="buttons">
+        <a class="btn primary" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools">Open tools on GitHub</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=CMgRWucAAAAJ">Google Scholar</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <h2>What I work on</h2>
+    <p class="sub">A part that fails inspection has already used its material, machine time, labor and energy. I spent nearly ten years keeping power-generation equipment running and learned there that a small fault found late becomes a large and expensive one. The same is true of a manufactured part.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>Quality monitoring</h3>
+        <p>Testing whether a layer-by-layer defect-risk signal in additive manufacturing really catches problems earlier, and with fewer false alarms, than the plain fixed-limit alarm a plant could set up today.</p>
+      </div>
+      <div class="card">
+        <h3>Thermal-process modeling</h3>
+        <p>Using what is known about heat flow around a moving heat source, in a laser track or a weld pass, so that a monitoring signal rests on physics and not only on pattern-matching.</p>
+      </div>
+      <div class="card">
+        <h3>Energy-aware design for manufacturing</h3>
+        <p>Counting energy against the parts that were actually accepted, and reviewing welded pressure components for features that are hard to weld or inspect before drawings are released.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <h2>Open tools</h2>
+    <p class="sub">Eight free tools in one public repository, <a href="https://github.com/debasish1989me-creator/manufacturing-quality-tools">Manufacturing Quality Tools</a>. Anyone can download, use and check them. The scripts need only Python; the worksheet and checklist open in any spreadsheet program.</p>
+    <div class="grid2">
+      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/01-defect-risk-indicator-evaluation">
+        <span class="kind">Python</span><span class="num">01</span>
+        <h3>Defect-risk indicator evaluation</h3>
+        <p>Scores a monitoring signal against a fixed-threshold alarm on detection rate, false alarms per 100 layers, lead time and calibration, on held-out builds.</p>
+      </a>
+      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/02-energy-per-acceptable-part">
+        <span class="kind">Spreadsheet</span><span class="num">02</span>
+        <h3>Energy per acceptable part worksheet</h3>
+        <p>Turns part counts and energy readings into energy per accepted part and the share of energy spent on scrap and rework.</p>
+      </a>
+      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/03-weld-dfm-review-checklist">
+        <span class="kind">Checklist</span><span class="num">03</span>
+        <h3>Weld design-for-manufacturing review</h3>
+        <p>Forty-three review questions for welded pressure components, covering weld access, joint design, distortion and access for examination.</p>
+      </a>
+      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/04-study-record-kit">
+        <span class="kind">Python</span><span class="num">04</span>
+        <h3>Study record kit</h3>
+        <p>Records every data file with its source and checksum, drafts a data dictionary, and locks the written analysis plan before results are seen.</p>
+      </a>
+      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/05-fixed-threshold-baseline">
+        <span class="kind">Python</span><span class="num">05</span>
+        <h3>Reproducible fixed-threshold baseline</h3>
+        <p>Builds the plain "reading beyond a fixed limit" alarm that a new method must beat, from in-control development layers only.</p>
+      </a>
+      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/06-thermal-process-estimate">
+        <span class="kind">Python</span><span class="num">06</span>
+        <h3>Thermal-process estimate</h3>
+        <p>First-order estimates of melt-pool size and cooling rate for a laser track, and of heat input and cooling time for a weld pass.</p>
+      </a>
+      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/07-transparent-risk-score">
+        <span class="kind">Python</span><span class="num">07</span>
+        <h3>Transparent defect-risk score</h3>
+        <p>Turns per-layer readings into a 0-to-1 risk score with a model an engineer can read: one weight per reading.</p>
+      </a>
+      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/08-value-of-earlier-detection">
+        <span class="kind">Python</span><span class="num">08</span>
+        <h3>Value of earlier detection</h3>
+        <p>Converts an alarm's detection rate, false alarms and lead time into energy and machine time saved or lost per hundred builds.</p>
+      </a>
+    </div>
+    <p class="note"><b>Status.</b> These are initial public drafts. The scripts are checked against cases worked by hand and run on synthetic example data. They have not yet been applied to public benchmark measurement data, and no result about any monitoring method is claimed. That test, on data released by the National Institute of Standards and Technology, is the next step, and its result will be published whichever way it comes out. This is independent work on my own time and is not a product of any employer.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="sub">About thirteen years across power generation, equipment maintenance, manufacturing research and pressure-equipment design.</p>
+    <div class="timeline">
+      <div class="job">
+        <div class="when">June 2024 – present</div>
+        <div>
+          <h3>Mechanical Engineer</h3>
+          <p class="org">Williams &amp; Davis Boilers · Hutchins, Texas</p>
+          <ul>
+            <li>Design and develop industrial boiler systems to customer specifications in Autodesk Inventor.</li>
+            <li>Work with customers and manufacturing teams so that boiler systems are built accurately and function as intended.</li>
+            <li>Support quality-control activities and resolve engineering problems affecting performance and safety.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">August 2023 – May 2024</div>
+        <div>
+          <h3>Research Assistant</h3>
+          <p class="org">Sam Houston State University · Huntsville, Texas</p>
+          <ul>
+            <li>Online and offline monitoring for quality control of additively manufactured products using image-processing techniques.</li>
+            <li>Managed the collection and organization of image data for those products.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">January 2015 – May 2021</div>
+        <div>
+          <h3>Maintenance Coordinator</h3>
+          <p class="org">Gen-X Power Technologies · Bangladesh</p>
+          <ul>
+            <li>Developed equipment maintenance plans, schedules and spare-parts strategies.</li>
+            <li>Ran preventive and predictive maintenance programs to reduce equipment failures and downtime.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">July 2011 – December 2014</div>
+        <div>
+          <h3>Assistant Engineer (Operation)</h3>
+          <p class="org">Quantum Power Systems Ltd. · Bangladesh</p>
+          <ul>
+            <li>Operated heavy-fuel-oil engines and lube-oil and fuel purifiers at a 105 MW power plant.</li>
+            <li>Identified equipment malfunctions and coordinated corrective action with maintenance teams.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education and service</h2>
+    <p class="sub"></p>
+    <ul class="edu">
+      <li><span class="when">In progress</span><span><b>M.S., Engineering Management</b><br>University of the Cumberlands, Kentucky</span></li>
+      <li><span class="when">May 2023</span><span><b>M.E., Mechanical Engineering</b> (CGPA 4.00/4.00)<br>Lamar University, Beaumont, Texas</span></li>
+      <li><span class="when">December 2016</span><span><b>M.Sc., Mechanical Engineering</b><br>Khulna University of Engineering &amp; Technology, Bangladesh</span></li>
+      <li><span class="when">November 2014</span><span><b>MBA, Finance</b><br>Khulna University, Bangladesh</span></li>
+      <li><span class="when">May 2011</span><span><b>B.Sc., Mechanical Engineering</b><br>Khulna University of Engineering &amp; Technology, Bangladesh</span></li>
+      <li><span class="when">Service</span><span><b>Associate Editor</b>, American Journal of Scholarly Research and Innovation<br>Member, American Society of Mechanical Engineers (ASME)</span></li>
+      <li><span class="when">Software</span><span>Autodesk Inventor, SolidWorks, Fusion 360, ANSYS, MATLAB; CNC machining; design for manufacturing and assembly</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <p class="sub">The full list with citations is on <a href="https://scholar.google.com/citations?user=CMgRWucAAAAJ">Google Scholar</a>.</p>
+    <ol class="pubs">
+      <li>Adhikary, D. (2025). Physics-informed machine learning for predicting thermal distortion in metal additive manufacturing. <i>American Journal of Scholarly Research and Innovation, 4</i>(1), 943–989. <a href="https://doi.org/10.63125/ny974y17">doi:10.63125/ny974y17</a></li>
+      <li>Adhikary, D. (2025). Design-for-manufacturing optimization for improving resilience in U.S. additive manufacturing supply chains. <i>American Journal of Interdisciplinary Studies, 6</i>(2), 185–204. <a href="https://doi.org/10.63125/hxm3tb71">doi:10.63125/hxm3tb71</a></li>
+      <li>Adhikary, D. (2024). AI-based quality control framework for reducing rework and scrap in additive manufacturing production. <i>Review of Applied Science and Technology, 3</i>(4), 402–447. <a href="https://doi.org/10.63125/z29tv526">doi:10.63125/z29tv526</a></li>
+      <li>Adhikary, D. (2023). Thermal behavior modeling for predicting process instability in additive manufacturing systems. <i>International Journal of Scientific Interdisciplinary Research, 4</i>(4), 485–528. <a href="https://doi.org/10.63125/b2nemb48">doi:10.63125/b2nemb48</a></li>
+      <li>Adhikary, D. (2022). Simulation-based thermal management framework for reducing energy consumption in advanced manufacturing systems. <i>International Journal of Scientific Interdisciplinary Research, 1</i>(1), 335–381. <a href="https://doi.org/10.63125/6fcj7c89">doi:10.63125/6fcj7c89</a></li>
+      <li>Adhikary, D. (2021). Energy-aware process optimization for reducing material waste in sustainable additive manufacturing. <i>American Journal of Advanced Technology and Engineering Solutions, 1</i>(4), 108–137. <a href="https://doi.org/10.63125/j0wk7j48">doi:10.63125/j0wk7j48</a></li>
+      <li>Adhikary, D., &amp; Islam, M. S. (2016). <i>Study on bio-fertilizer extraction and management of municipal solid waste of Khulna City.</i> Khulna University of Engineering &amp; Technology.</li>
+      <li>Adhikary, D., &amp; Islam, M. S. (2015). Feasibility analysis of eco-friendly municipal waste management in Khulna City. <i>International Conference on Mechanical, Industrial and Materials Engineering (ICMIME 2015).</i></li>
+      <li>Rahman, M. I., Adhikary, D., &amp; Yousuf, S. (2014). Productivity and profitability analysis of nationalized commercial banks (NCBs) in Bangladesh. <i>International Journal of Economics, Finance and Management Sciences, 2</i>(2), 197–205. <a href="https://doi.org/10.11648/j.ijefm.20140202.22">doi:10.11648/j.ijefm.20140202.22</a></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Debasish Adhikary · <a href="https://github.com/debasish1989me-creator">GitHub</a> · <a href="https://scholar.google.com/citations?user=CMgRWucAAAAJ">Google Scholar</a></p>
+    <p>Questions or suggestions about the tools are welcome through the <a href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/issues">issues page</a> of the repository.</p>
+  </div>
+</footer>
+
+</body>
+</html>
