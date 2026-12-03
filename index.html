@@ -8,67 +8,119 @@
 <meta property="og:title" content="Debasish Adhikary, M.E.">
 <meta property="og:description" content="Mechanical engineer. Free, open tools for finding defect risk earlier and measuring scrap, rework and energy per acceptable part.">
 <meta property="og:image" content="profile.jpg">
+<meta name="color-scheme" content="light dark">
+<script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 <style>
   :root {
-    --bg: #fbfaf7; --surface: #ffffff; --ink: #1b2430; --muted: #5a6675; --line: #e2ddd3;
-    --accent: #1f4e8c; --accent-soft: #e8eff8; --tag: #f1ede4; --shadow: 0 1px 2px rgba(20,30,45,.06), 0 6px 20px rgba(20,30,45,.05);
+    --bg: #f7f8fc; --surface: #ffffff; --ink: #151b2b; --muted: #566179; --line: #e1e5f0;
+    --c1: #2563eb; --c2: #7c3aed; --c3: #0d9488; --c4: #ea580c; --c5: #db2777;
+    --accent: var(--c1); --accent-soft: #eaf0ff; --tag: #eef1f8;
+    --shadow: 0 1px 2px rgba(20,30,60,.06), 0 8px 24px rgba(20,30,60,.07);
+    --grad: linear-gradient(100deg, var(--c1), var(--c2) 45%, var(--c5) 75%, var(--c4));
+    --hero-a: #dbe7ff; --hero-b: #efe3ff; --hero-c: #d9f5f0; --hero-d: #ffe9dc;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c111b; --surface: #141b29; --ink: #eaf0fb; --muted: #9ba8c0; --line: #253044;
+    --c1: #6ea8ff; --c2: #b392ff; --c3: #4fd1c0; --c4: #ffa46b; --c5: #ff86c0;
+    --accent-soft: #16233c; --tag: #1c2637; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
+    --hero-a: #13233f; --hero-b: #241a40; --hero-c: #0f2e2c; --hero-d: #33201a;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #11161d; --surface: #18202a; --ink: #e8edf3; --muted: #9aa7b7; --line: #2a3441;
-            --accent: #8ab4ee; --accent-soft: #1c2a3d; --tag: #222c38; --shadow: none; }
+    :root:not([data-theme="light"]) {
+      --bg: #0c111b; --surface: #141b29; --ink: #eaf0fb; --muted: #9ba8c0; --line: #253044;
+      --c1: #6ea8ff; --c2: #b392ff; --c3: #4fd1c0; --c4: #ffa46b; --c5: #ff86c0;
+      --accent-soft: #16233c; --tag: #1c2637; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
+      --hero-a: #13233f; --hero-b: #241a40; --hero-c: #0f2e2c; --hero-d: #33201a;
+    }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; transition: background-color .35s, color .35s; }
   a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 22px; }
-  nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 54px; }
-  nav .name { font-weight: 650; letter-spacing: .01em; color: var(--ink); text-decoration: none; }
+
+  /* reading-progress bar */
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--grad); z-index: 10; }
+
+  nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; }
+  nav .name { font-weight: 700; letter-spacing: .01em; text-decoration: none; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav .right { display: flex; align-items: center; gap: 18px; }
   nav ul { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: 0; padding: 0; font-size: 15px; }
-  nav ul a { color: var(--muted); text-decoration: none; }
-  nav ul a:hover { color: var(--accent); }
-  header.hero { padding: 64px 0 44px; }
-  .hero .wrap { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center; }
-  .hero img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); }
-  .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
-  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: clamp(34px, 5.2vw, 50px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.01em; }
+  nav ul a { color: var(--muted); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+  nav ul a:hover, nav ul a.on { color: var(--ink); border-color: var(--accent); }
+  #theme { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 17px; cursor: pointer; display: grid; place-items: center; transition: transform .25s, border-color .2s; }
+  #theme:hover { transform: rotate(25deg); border-color: var(--accent); }
+
+  header.hero { position: relative; overflow: hidden; padding: 72px 0 56px;
+    background: linear-gradient(120deg, var(--hero-a), var(--hero-b), var(--hero-c), var(--hero-d), var(--hero-a)); background-size: 320% 320%; animation: drift 22s ease-in-out infinite; }
+  header.hero::before, header.hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(60px); opacity: .5; pointer-events: none; }
+  header.hero::before { width: 380px; height: 380px; right: -90px; top: -120px; background: var(--c2); animation: float 16s ease-in-out infinite; }
+  header.hero::after { width: 320px; height: 320px; left: -110px; bottom: -150px; background: var(--c3); animation: float 19s ease-in-out infinite reverse; }
+  @keyframes drift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-40px, 30px) scale(1.12); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 208px 1fr; gap: 42px; align-items: center; }
+  .photo { position: relative; width: 208px; height: 208px; border-radius: 50%; padding: 4px; }
+  .photo::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--c1), var(--c2), var(--c5), var(--c4), var(--c3), var(--c1)); animation: spin 9s linear infinite; }
+  .photo img { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--surface); border: 4px solid var(--surface); display: block; }
+  .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: clamp(34px, 5.2vw, 52px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.01em;
+       background: var(--grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: drift 9s ease-in-out infinite; }
   .lede { font-size: 20px; line-height: 1.5; margin: 0 0 22px; max-width: 34em; }
   .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-weight: 600; font-size: 15px; }
-  .btn.primary { background: var(--accent); color: var(--bg); }
-  .btn:hover { filter: brightness(1.08); }
-  section { padding: 44px 0; border-top: 1px solid var(--line); }
-  h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 28px; margin: 0 0 6px; }
-  .sub { color: var(--muted); margin: 0 0 26px; max-width: 46em; }
+  .btn { display: inline-block; padding: 10px 17px; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent); color: var(--ink); background: color-mix(in srgb, var(--surface) 70%, transparent); text-decoration: none; font-weight: 600; font-size: 15px; transition: transform .18s, box-shadow .18s, border-color .18s; }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 28%, transparent); }
+  .btn.primary { border: 0; color: #fff; background: var(--grad); background-size: 200% 100%; animation: drift 7s ease-in-out infinite; padding: 11.5px 18.5px; }
+
+  section { padding: 50px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 29px; margin: 0 0 6px; display: inline-block; }
+  h2::after { content: ""; display: block; height: 4px; width: 56px; margin-top: 8px; border-radius: 4px; background: var(--grad); transition: width .5s; }
+  section:hover h2::after { width: 100%; }
+  .sub { color: var(--muted); margin: 10px 0 26px; max-width: 46em; }
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
+  .card { --k: var(--c1); position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px 20px; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s, border-color .2s, background-color .35s; }
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--k), color-mix(in srgb, var(--k) 35%, var(--c2))); }
+  .card:hover { transform: translateY(-4px); border-color: var(--k); box-shadow: 0 14px 34px color-mix(in srgb, var(--k) 24%, transparent); }
   .card h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; }
   .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
-  a.card { display: block; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
-  a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .num { display: inline-block; font: 600 12px/1 ui-monospace, Consolas, monospace; color: var(--accent); background: var(--accent-soft); padding: 5px 7px; border-radius: 5px; margin-bottom: 10px; }
-  .kind { float: right; font-size: 12px; color: var(--muted); background: var(--tag); padding: 3px 8px; border-radius: 99px; }
-  .note { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 24px 0 0; font-size: 15.5px; }
-  .timeline { display: grid; gap: 22px; }
-  .job { display: grid; grid-template-columns: 190px 1fr; gap: 18px; }
+  a.card { display: block; color: inherit; text-decoration: none; }
+  .k1 { --k: var(--c1); } .k2 { --k: var(--c2); } .k3 { --k: var(--c3); } .k4 { --k: var(--c4); } .k5 { --k: var(--c5); }
+  .num { display: inline-block; font: 700 12px/1 ui-monospace, Consolas, monospace; color: #fff; background: var(--k); padding: 6px 8px; border-radius: 6px; margin-bottom: 10px; }
+  .kind { float: right; font-size: 12px; font-weight: 600; color: var(--k); background: color-mix(in srgb, var(--k) 13%, transparent); padding: 3px 9px; border-radius: 99px; }
+  .note { background: var(--accent-soft); border-left: 4px solid; border-image: linear-gradient(var(--c1), var(--c2)) 1; padding: 14px 18px; margin: 24px 0 0; font-size: 15.5px; }
+  .timeline { display: grid; gap: 22px; border-left: 2px solid var(--line); margin-left: 6px; padding-left: 22px; }
+  .job { position: relative; display: grid; grid-template-columns: 180px 1fr; gap: 18px; }
+  .job::before { content: ""; position: absolute; left: -30px; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--k, var(--c1)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--k, var(--c1)) 22%, transparent); }
   .when { color: var(--muted); font-size: 15px; padding-top: 2px; }
   .job h3 { margin: 0; font-size: 18px; }
-  .job .org { color: var(--muted); margin: 0 0 6px; }
-  .job ul, .plain { margin: 0; padding-left: 19px; font-size: 15.5px; }
+  .job .org { color: var(--k, var(--accent)); margin: 0 0 6px; font-weight: 600; font-size: 15.5px; }
+  .job ul { margin: 0; padding-left: 19px; font-size: 15.5px; }
   .edu { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  .edu li { display: grid; grid-template-columns: 190px 1fr; gap: 18px; }
+  .edu li { display: grid; grid-template-columns: 190px 1fr; gap: 18px; padding: 12px 16px; border-radius: 10px; border: 1px solid transparent; transition: background-color .2s, border-color .2s; }
+  .edu li:hover { background: var(--surface); border-color: var(--line); }
   .edu b { font-weight: 600; }
   .pubs { margin: 0; padding-left: 22px; display: grid; gap: 12px; font-size: 15.5px; }
+  .pubs li::marker { color: var(--c2); font-weight: 700; }
   .pubs i { font-style: italic; }
-  footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 14.5px; }
+  footer { border-top: 0; padding: 30px 0 46px; color: var(--muted); font-size: 14.5px; position: relative; }
+  footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--grad); }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
   @media (max-width: 760px) {
     body { font-size: 16px; }
     nav ul { display: none; }
-    header.hero { padding: 40px 0 32px; }
+    header.hero { padding: 44px 0 36px; }
     .hero .wrap { grid-template-columns: 1fr; gap: 22px; }
-    .hero img { width: 132px; height: 132px; }
+    .photo { width: 136px; height: 136px; }
     .lede { font-size: 18px; }
     .grid3, .grid2 { grid-template-columns: 1fr; }
     .job, .edu li { grid-template-columns: 1fr; gap: 2px; }
@@ -76,10 +128,12 @@
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 
 <nav>
   <div class="wrap">
     <a class="name" href="#top">Debasish Adhikary</a>
+    <div class="right">
     <ul>
       <li><a href="#work">Work</a></li>
       <li><a href="#tools">Tools</a></li>
@@ -87,12 +141,14 @@
       <li><a href="#education">Education</a></li>
       <li><a href="#publications">Publications</a></li>
     </ul>
+    <button id="theme" type="button" aria-label="Switch between light and dark colours" title="Switch colours">&#9790;</button>
+    </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <img src="profile.jpg" alt="Portrait of Debasish Adhikary" width="200" height="200">
+    <div class="photo"><img src="profile.jpg" alt="Portrait of Debasish Adhikary" width="200" height="200"></div>
     <div>
       <p class="eyebrow">Mechanical Engineer · Texas, USA</p>
       <h1>Debasish Adhikary, M.E.</h1>
@@ -111,15 +167,15 @@
     <h2>What I work on</h2>
     <p class="sub">A part that fails inspection has already used its material, machine time, labor and energy. I spent nearly ten years keeping power-generation equipment running and learned there that a small fault found late becomes a large and expensive one. The same is true of a manufactured part.</p>
     <div class="grid3">
-      <div class="card">
+      <div class="card k1 reveal">
         <h3>Quality monitoring</h3>
         <p>Testing whether a layer-by-layer defect-risk signal in additive manufacturing really catches problems earlier, and with fewer false alarms, than the plain fixed-limit alarm a plant could set up today.</p>
       </div>
-      <div class="card">
+      <div class="card k4 reveal">
         <h3>Thermal-process modeling</h3>
         <p>Using what is known about heat flow around a moving heat source, in a laser track or a weld pass, so that a monitoring signal rests on physics and not only on pattern-matching.</p>
       </div>
-      <div class="card">
+      <div class="card k3 reveal">
         <h3>Energy-aware design for manufacturing</h3>
         <p>Counting energy against the parts that were actually accepted, and reviewing welded pressure components for features that are hard to weld or inspect before drawings are released.</p>
       </div>
@@ -132,42 +188,42 @@
     <h2>Open tools</h2>
     <p class="sub">Eight free tools in one public repository, <a href="https://github.com/debasish1989me-creator/manufacturing-quality-tools">Manufacturing Quality Tools</a>. Anyone can download, use and check them. The scripts need only Python; the worksheet and checklist open in any spreadsheet program.</p>
     <div class="grid2">
-      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/01-defect-risk-indicator-evaluation">
+      <a class="card k1 reveal" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/01-defect-risk-indicator-evaluation">
         <span class="kind">Python</span><span class="num">01</span>
         <h3>Defect-risk indicator evaluation</h3>
         <p>Scores a monitoring signal against a fixed-threshold alarm on detection rate, false alarms per 100 layers, lead time and calibration, on held-out builds.</p>
       </a>
-      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/02-energy-per-acceptable-part">
+      <a class="card k3 reveal" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/02-energy-per-acceptable-part">
         <span class="kind">Spreadsheet</span><span class="num">02</span>
         <h3>Energy per acceptable part worksheet</h3>
         <p>Turns part counts and energy readings into energy per accepted part and the share of energy spent on scrap and rework.</p>
       </a>
-      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/03-weld-dfm-review-checklist">
+      <a class="card k4 reveal" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/03-weld-dfm-review-checklist">
         <span class="kind">Checklist</span><span class="num">03</span>
         <h3>Weld design-for-manufacturing review</h3>
         <p>Forty-three review questions for welded pressure components, covering weld access, joint design, distortion and access for examination.</p>
       </a>
-      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/04-study-record-kit">
+      <a class="card k2 reveal" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/04-study-record-kit">
         <span class="kind">Python</span><span class="num">04</span>
         <h3>Study record kit</h3>
         <p>Records every data file with its source and checksum, drafts a data dictionary, and locks the written analysis plan before results are seen.</p>
       </a>
-      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/05-fixed-threshold-baseline">
+      <a class="card k1 reveal" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/05-fixed-threshold-baseline">
         <span class="kind">Python</span><span class="num">05</span>
         <h3>Reproducible fixed-threshold baseline</h3>
         <p>Builds the plain "reading beyond a fixed limit" alarm that a new method must beat, from in-control development layers only.</p>
       </a>
-      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/06-thermal-process-estimate">
+      <a class="card k4 reveal" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/06-thermal-process-estimate">
         <span class="kind">Python</span><span class="num">06</span>
         <h3>Thermal-process estimate</h3>
         <p>First-order estimates of melt-pool size and cooling rate for a laser track, and of heat input and cooling time for a weld pass.</p>
       </a>
-      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/07-transparent-risk-score">
+      <a class="card k2 reveal" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/07-transparent-risk-score">
         <span class="kind">Python</span><span class="num">07</span>
         <h3>Transparent defect-risk score</h3>
         <p>Turns per-layer readings into a 0-to-1 risk score with a model an engineer can read: one weight per reading.</p>
       </a>
-      <a class="card" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/08-value-of-earlier-detection">
+      <a class="card k3 reveal" href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/tree/main/08-value-of-earlier-detection">
         <span class="kind">Python</span><span class="num">08</span>
         <h3>Value of earlier detection</h3>
         <p>Converts an alarm's detection rate, false alarms and lead time into energy and machine time saved or lost per hundred builds.</p>
@@ -182,7 +238,7 @@
     <h2>Experience</h2>
     <p class="sub">About thirteen years across power generation, equipment maintenance, manufacturing research and pressure-equipment design.</p>
     <div class="timeline">
-      <div class="job">
+      <div class="job k1 reveal">
         <div class="when">June 2024 – present</div>
         <div>
           <h3>Mechanical Engineer</h3>
@@ -194,7 +250,7 @@
           </ul>
         </div>
       </div>
-      <div class="job">
+      <div class="job k2 reveal">
         <div class="when">August 2023 – May 2024</div>
         <div>
           <h3>Research Assistant</h3>
@@ -205,7 +261,7 @@
           </ul>
         </div>
       </div>
-      <div class="job">
+      <div class="job k3 reveal">
         <div class="when">January 2015 – May 2021</div>
         <div>
           <h3>Maintenance Coordinator</h3>
@@ -216,7 +272,7 @@
           </ul>
         </div>
       </div>
-      <div class="job">
+      <div class="job k4 reveal">
         <div class="when">July 2011 – December 2014</div>
         <div>
           <h3>Assistant Engineer (Operation)</h3>
@@ -271,6 +327,50 @@
     <p>Questions or suggestions about the tools are welcome through the <a href="https://github.com/debasish1989me-creator/manufacturing-quality-tools/issues">issues page</a> of the repository.</p>
   </div>
 </footer>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function paint() { btn.innerHTML = isDark() ? '&#9728;' : '&#9790;'; }
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    paint();
+  });
+  paint();
+
+  var bar = document.getElementById('progress');
+  function progress() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? 100 * window.scrollY / h : 0) + '%';
+  }
+  window.addEventListener('scroll', progress, { passive: true });
+  window.addEventListener('resize', progress);
+  progress();
+
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(el); });
+    var links = document.querySelectorAll('nav ul a');
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(function (sec) { so.observe(sec); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
 
 </body>
 </html>
